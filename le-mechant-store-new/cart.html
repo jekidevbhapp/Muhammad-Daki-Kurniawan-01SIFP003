@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Le Méchant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Le Méchant</h1>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="admin-login.html">Admin Login</a></li>
+            </ul>
+            <div class="cart">
+                <button id="cart-btn">Cart (0)</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cart-section">
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <p>Total: $<span id="total-price">0.00</span></p>
+            </div>
+            <button id="checkout-btn" class="btn">Proceed to Payment</button>
+        </section>
+
+        <section id="payment-section" class="payment-section" style="display: none;">
+            <h2>Payment Details</h2>
+            <form id="payment-form">
+                <div class="payment-options">
+                    <h3>Select Payment Method</h3>
+                    <label>
+                        <input type="radio" name="payment-method" value="credit-card" checked>
+                        Credit Card
+                    </label>
+                    <label>
+                        <input type="radio" name="payment-method" value="debit-card">
+                        Debit Card
+                    </label>
+                    <label>
+                        <input type="radio" name="payment-method" value="bank-transfer">
+                        Bank Transfer (Indonesia)
+                    </label>
+                    <label>
+                        <input type="radio" name="payment-method" value="ewallet">
+                        E-Wallet (GoPay, OVO, Dana)
+                    </label>
+                </div>
+
+                <div id="credit-card-fields">
+                    <label for="card-number">Card Number:</label>
+                    <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required>
+
+                    <label for="expiry-date">Expiry Date:</label>
+                    <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="123" required>
+
+                    <label for="card-name">Name on Card:</label>
+                    <input type="text" id="card-name" name="card-name" placeholder="John Doe" required>
+                </div>
+
+                <div id="bank-transfer-fields" style="display: none;">
+                    <p>Transfer to: Bank BCA - Account: 5510448652 - Name: M Dzaki Kurniawan</p>
+                    <label for="transfer-proof">Upload Transfer Proof:</label>
+                    <input type="file" id="transfer-proof" name="transfer-proof" accept="image/*">
+                </div>
+
+                <div id="ewallet-fields" style="display: none;">
+                    <label for="ewallet-type">E-Wallet Type:</label>
+                    <select id="ewallet-type" name="ewallet-type">
+                        <option value="gopay">GoPay</option>
+                        <option value="ovo">OVO</option>
+                        <option value="dana">Dana</option>
+                    </select>
+                    <label for="ewallet-number">Phone Number:</label>
+                    <input type="text" id="ewallet-number" name="ewallet-number" placeholder="081234567890" required>
+                </div>
+
+                <label for="shipping-address">Shipping Address:</label>
+                <textarea id="shipping-address" name="shipping-address" placeholder="Enter your full address" required></textarea>
+
+                <button type="submit" class="btn">Complete Payment</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Le Méchant. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

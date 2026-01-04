@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Le Méchant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Le Méchant</h1>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin-login.html">Admin Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-dashboard">
+            <h2>Admin Dashboard</h2>
+            <div class="dashboard-content">
+                <div class="add-product">
+                    <h3>Add New Product</h3>
+                    <form id="add-product-form">
+                        <label for="product-name">Product Name:</label>
+                        <input type="text" id="product-name" name="product-name" required>
+
+                        <label for="product-price">Price:</label>
+                        <input type="number" id="product-price" name="product-price" step="0.01" required>
+
+                        <label for="product-image">Image URL:</label>
+                        <input type="text" id="product-image" name="product-image" required>
+
+                        <button type="submit" class="btn">Add Product</button>
+                    </form>
+                </div>
+                <div class="product-list">
+                    <h3>Existing Products</h3>
+                    <div id="product-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Le Méchant. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
